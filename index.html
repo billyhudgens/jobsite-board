@@ -153,7 +153,7 @@ dialog form{display:grid;gap:14px}.err{color:var(--bad);font-weight:500}.end{dis
 #rt{position:absolute;z-index:2;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:6px;background:#c8281f;font-weight:600}
 #cb{position:absolute;z-index:1;inset:auto 0 0;display:grid;gap:12px;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px))}
 #cb>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}#cb>div>:first-child{justify-self:start}#cb>div>:last-child{justify-self:end}
-#cb #zr{display:flex;gap:12px;justify-content:center;justify-self:center;padding:2px 4px 2px 14px;border-radius:8px;background:#171513bf}#zr input{flex:0 1 230px;min-height:44px;padding:0;border:0;background:none;accent-color:#e5202e}#zr button{min-width:64px;min-height:44px;border-radius:6px;font-weight:600;cursor:pointer}
+#cb #zr{display:flex;gap:12px;justify-content:center;justify-self:center;max-width:100%;padding:3px 10px 3px 3px;border-radius:8px;background:#171513bf}#zl{min-width:38px;font-weight:600}#zr input{flex:0 1 150px;width:150px;min-height:44px;padding:0;border:0;background:none;accent-color:#e5202e}#zr button{min-width:50px;min-height:44px;padding:0 8px;border:0;border-radius:6px;background:none;font-weight:600;cursor:pointer}#zr button[aria-pressed=true]{background:#fff;color:#171513}
 #mode{display:flex;justify-content:center;gap:4px;grid-column:2;padding:3px;border-radius:8px;background:#171513bf}#mode button{min-height:44px;padding:6px 16px;border:0;border-radius:6px;background:none;color:#fff;font-weight:600;cursor:pointer}#mode [aria-pressed=true]{background:#fff;color:#171513}
 #snap{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#ffffff59;box-shadow:0 0 0 4px #171513a6;cursor:pointer;padding:0}#snap.v{background:#e0342a}#snap.on{border-radius:18px;background:#e0342a}#snap:active{transform:scale(.94)}#snap:disabled{opacity:.4}
 #lastp{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#2a2724;border:1.5px solid #ffffff90}
@@ -169,7 +169,7 @@ body:has(#cd[open]) #toast{inset:76px 16px auto}
 <dialog id="cd" aria-label="Camera"><div id="cg">
   <div id="ct"><p><span id="cp"></span><small id="cs" role="status"></small></p><button class="btn" id="cdone">Done</button></div>
   <div id="cf0"><video id="cv" autoplay playsinline muted></video><p id="cm" role="status"></p></div><span id="rt" hidden></span>
-  <div id="cb"><div id="zr" hidden><input type="range" id="zi" step="0.1" aria-label="Zoom"><button id="zb" aria-label="Reset zoom">1x</button></div><div><button class="btn" id="torch" hidden aria-pressed="false">Light</button><div id="mode" role="group" aria-label="Camera mode"><button id="mp" aria-pressed="true">Photo</button><button id="mv" aria-pressed="false">Video</button></div><button class="btn" id="flip">Flip</button></div>
+  <div id="cb"><div id="zr"><button id="zw" aria-pressed="false" aria-label="Wide, half zoom">.5x</button><button id="zb" aria-pressed="true" aria-label="Normal zoom">1x</button><input type="range" id="zi" step="0.1" aria-label="Zoom"><span id="zl">1x</span></div><div><button class="btn" id="torch" hidden aria-pressed="false">Light</button><div id="mode" role="group" aria-label="Camera mode"><button id="mp" aria-pressed="true">Photo</button><button id="mv" aria-pressed="false">Video</button></div><button class="btn" id="flip">Flip</button></div>
   <div><img id="lastp" alt="" hidden><button id="snap" style="grid-column:2" aria-label="Take photo"></button><button class="btn" id="phone">Phone camera</button></div></div>
 </div></dialog>
 <dialog id="ask"><form method="dialog"><h2 id="aq"></h2><p id="at"></p><div class="end"><button class="btn" value="no" id="an">Cancel</button><button class="btn pop" value="yes" id="ay">Delete</button></div></form></dialog>
@@ -432,33 +432,50 @@ async function rightJob(){
 const LIMIT=60;let cam=null,rec=null,face='environment',vid=false,shots=0,camp=null,camn=0,tick0;
 const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+'.'+z(d.getMinutes())+'.'+z(d.getSeconds())+'-'+String(d.getMilliseconds()).padStart(3,'0')};
 /* zoom: uses the phone's own zoom where it has one, otherwise enlarges the picture (photos only) */
-let zt=null,zv=1,zbusy=false,zwant=null;
+let lens=null,mainId=null,zt=null,zv=1,zbusy=false,zwant=null;
 function zoomOn(t){
   const c=t.getCapabilities?.().zoom;zt=c&&c.max>c.min?t:null;const lo=zt?c.min:1,hi=zt?Math.min(c.max,lo*10):5;
-  $('zi').min=lo;$('zi').max=hi;$('zi').step=zt?Math.max(c.step||0,.1):.1;$('zr').hidden=!zt&&vid;setZoom(Math.max(lo,Math.min(hi,1)));
+  $('zi').min=lo;$('zi').max=hi;$('zi').step=zt?Math.max(c.step||0,.1):.1;$('zi').hidden=$('zl').hidden=!zt&&vid;$('zw').hidden=face!=='environment';setZoom(Math.max(lo,Math.min(hi,1)));
 }
 function setZoom(z){
-  z=Math.max(+$('zi').min,Math.min(+$('zi').max,z));zv=z;$('zi').value=z;$('zb').textContent=(Math.round(z*10)/10)+'x';
+  z=Math.max(+$('zi').min,Math.min(+$('zi').max,z));zv=z;$('zi').value=z;const f=Math.round(z*(lens&&face==='environment'?5:10))/10;$('zl').textContent=f+'x';$('zw').setAttribute('aria-pressed',f<=.7);$('zb').setAttribute('aria-pressed',f===1);
   $('cv').style.transform=zt||z===1?'':`scale(${z})`;
   if(zt){zwant=z;if(!zbusy)(async()=>{zbusy=true;while(zwant!==null){const w=zwant;zwant=null;try{await zt.applyConstraints({advanced:[{zoom:w}]})}catch{}}zbusy=false})()}
 }
-$('zi').oninput=()=>setZoom(+$('zi').value);$('zb').onclick=()=>setZoom(1);
+$('zi').oninput=()=>setZoom(+$('zi').value);const swap=id=>{if(rec){toast('Stop recording to change lenses.');return}lens=id;store.set('lens',id||store.get('lens'));camOn()};
+$('zb').onclick=()=>lens&&face==='environment'?swap(null):setZoom(1);
+/* the wide lens: the main camera's own zoom if it goes below 1x, otherwise a separate back camera */
+async function backLenses(){
+  const l=(await navigator.mediaDevices.enumerateDevices().catch(()=>[])).filter(d=>d.kind==='videoinput'&&d.deviceId&&d.deviceId!==mainId);
+  const back=l.filter(d=>{let f=[];try{f=d.getCapabilities?.().facingMode||[]}catch{}return !/front|user/i.test(d.label)&&(/back|rear|environment|ultra/i.test(d.label)||f.includes('environment'))&&!/tele|dual|triple/i.test(d.label)});
+  const last=store.get('lens'),k=d=>/ultra|0[.,]5/i.test(d.label)?0:d.deviceId===last?1:2;
+  return back.map((d,i)=>[k(d),i,d.deviceId]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+}
+$('zw').onclick=async()=>{
+  if(!cam)return;if(!lens&&zt&&+$('zi').min<=.7){setZoom(Math.max(+$('zi').min,.5));return}
+  const l=await backLenses();
+  if(!l.length){toast('This browser can’t reach the wide lens. Tap Phone camera and use .5x there.');return}
+  if(lens&&l.length<2){setZoom(1);return}
+  const next=lens?l[(l.indexOf(lens)+1)%l.length]:l[0];swap(next);if(l.length>1&&!rec)toast('Not the wide view? Tap .5x again to try the next lens.');
+};
 {let d0=0,z0=1;const gap=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
 $('cf0').addEventListener('touchstart',e=>{if(e.touches.length===2){d0=gap(e);z0=zv}},{passive:true});
-$('cf0').addEventListener('touchmove',e=>{if(e.touches.length===2&&d0&&!$('zr').hidden){e.preventDefault();setZoom(z0*gap(e)/d0)}},{passive:false})}
+$('cf0').addEventListener('touchmove',e=>{if(e.touches.length===2&&d0&&!$('zi').hidden){e.preventDefault();setZoom(z0*gap(e)/d0)}},{passive:false})}
 const camOff=()=>{cam?.getTracks().forEach(t=>t.stop());cam=null;$('cv').srcObject=null};
 async function camOn(){
   const n=++camn;camOff();$('snap').disabled=true;$('torch').hidden=true;$('cm').textContent='Starting camera…';
-  const v={facingMode:{ideal:face},width:{ideal:vid?1280:3840},height:{ideal:vid?720:2160},zoom:true};let s,mute=false;
+  const wide=face==='environment'&&lens;
+  const v={...(wide?{deviceId:{exact:wide}}:{facingMode:{ideal:face}}),width:{ideal:vid?1280:3840},height:{ideal:vid?720:2160},zoom:true};let s,mute=false;
   try{
     if(!navigator.mediaDevices?.getUserMedia)throw Error();
     if(vid)s=await navigator.mediaDevices.getUserMedia({video:v,audio:true}).catch(()=>{mute=true});
     s=s||await navigator.mediaDevices.getUserMedia({video:v});
-  }catch(e){if(n===camn)$('cm').textContent=e?.name==='NotAllowedError'?'The camera is blocked for this page. Allow it in your browser settings, or tap Phone camera.':'The camera could not start. Close other apps using it, or tap Phone camera.';return}
+  }catch(e){if(wide&&n===camn&&e?.name!=='NotAllowedError'){lens=null;toast('The wide lens could not start.');return camOn()}if(n===camn)$('cm').textContent=e?.name==='NotAllowedError'?'The camera is blocked for this page. Allow it in your browser settings, or tap Phone camera.':'The camera could not start. Close other apps using it, or tap Phone camera.';return}
   if(n!==camn||!$('cd').open){s.getTracks().forEach(t=>t.stop());return}
   cam=s;$('cv').srcObject=s;await $('cv').play().catch(()=>{});if(n!==camn)return;
   $('cm').textContent=mute?'Recording without sound, because the microphone is blocked.':'';if(mute)setTimeout(()=>{if(n===camn)$('cm').textContent=''},4000);
   $('snap').disabled=false;const t=s.getVideoTracks()[0];$('torch').hidden=!t.getCapabilities?.().torch;$('torch').setAttribute('aria-pressed','false');
+  if(!wide&&face==='environment')mainId=t.getSettings?.().deviceId||null;
   zoomOn(t);
   t.onended=()=>{if(cam===s){if(rec)stopRec();$('snap').disabled=true;$('cm').textContent='The camera stopped. Tap Flip to restart it.'}};
 }
