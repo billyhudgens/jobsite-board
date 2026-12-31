@@ -1,11 +1,11 @@
 {
- "name": "Jobsite Board",
- "short_name": "Jobsite Board",
+ "name": "TNW Jobsite Board",
+ "short_name": "TNW Jobs",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#ff6b1a",
- "theme_color": "#ff6b1a",
+ "background_color": "#ffffff",
+ "theme_color": "#222121",
  "icons": [
   {
    "src": "icon-192.png",

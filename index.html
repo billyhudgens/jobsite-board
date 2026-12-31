@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Jobsite Board</title>
+<title>TNW Jobsite Board</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ff6b1a">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Jobsite Board">
+<meta name="theme-color" content="#222121">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TNW Jobs">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#151413);--ink:light-dark(#171513,#f6f2ee);--mut:light-dark(#635c56,#b3aaa2);--line:light-dark(#dcd6d0,#3a3632);--soft:light-dark(#f3f0ed,#23201e);--hi:#ff6b1a;--on:#171513;--bad:light-dark(#b3201a,#ff8d84)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151413);--ink:light-dark(#171513,#f6f2ee);--mut:light-dark(#635c56,#b3aaa2);--line:light-dark(#dcd6d0,#3a3632);--soft:light-dark(#f3f0ed,#23201e);--hi:#c60010;--on:#fff;--bar:#222121;--bad:light-dark(#b3201a,#ff8d84)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -21,7 +21,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 input,textarea,select{width:100%;min-height:46px;padding:10px 12px;background:var(--bg);border:1.5px solid var(--line);border-radius:6px}
 textarea{min-height:84px;resize:vertical}label{display:grid;gap:5px;font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border:1.5px solid currentColor;border-radius:6px;background:none;font-weight:600;cursor:pointer;text-decoration:none;color:inherit}
-.btn.main{background:var(--on);color:#fff;border-color:var(--on)}.pop{background:var(--hi);color:var(--on);border-color:var(--hi)}
+.btn.main{background:var(--hi);color:#fff;border-color:var(--hi)}.pop{background:var(--hi);color:var(--on);border-color:var(--hi)}
 .link{background:none;border:0;padding:0;min-height:44px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}.mut{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -29,17 +29,17 @@ textarea{min-height:84px;resize:vertical}label{display:grid;gap:5px;font-weight:
 </head>
 <body>
 <style>
-header{background:var(--hi);color:var(--on);padding-block:calc(20px + env(safe-area-inset-top,0px)) 24px}header :focus-visible{outline-color:#171513}
+header{background:var(--bar);border-bottom:6px solid var(--hi);color:#fff;padding-block:calc(20px + env(safe-area-inset-top,0px)) 24px}header :focus-visible{outline-color:#fff}.brand{display:flex;gap:18px;align-items:center}.brand img{flex:none;width:112px;padding:8px;background:#fff;border-radius:8px}.brand>div{flex:1}@media(max-width:600px){.brand{gap:14px}.brand img{width:88px;padding:6px}}
 .top{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between}
 .top>div:first-child{flex:1 1 320px}.acts{display:flex;flex-wrap:wrap;gap:10px}
 #info{margin-top:8px;max-width:68ch;white-space:pre-line;overflow-wrap:anywhere}header a{color:inherit}
 #note{padding:12px 0;font-weight:500}
-#up{background:var(--on);color:#fff;padding-block:12px}#bar{height:6px;margin-top:8px;background:#4a4540;border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--hi)}
+#up{background:#3a3836;color:#fff;padding-block:12px}#bar{height:6px;margin-top:8px;background:#5d5955;border-radius:3px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--hi)}
 #errs{color:var(--bad);padding-block:12px}#errs li{overflow-wrap:anywhere}#errs ul{margin:4px 0;padding-left:20px}
 </style>
 <header><div class="wrap">
   <button class="link" id="back" hidden>All projects</button>
-  <div class="top"><div><h1 id="title">Jobsite Board</h1><p id="info">Every project’s photos, videos and documents, in one place for the crew.</p></div>
+  <div class="top"><div class="brand"><img src="logo.png" alt="TNW Roofing" width="112" height="96"><div><h1 id="title">Jobsite Board</h1><p id="info">Every project’s photos, videos and documents, in one place for the crew.</p></div></div>
   <div class="acts">
     <button class="btn main" id="new" hidden>New project</button>
     <button class="btn main" id="shoot" hidden>Camera</button>
@@ -76,7 +76,7 @@ header{background:var(--hi);color:var(--on);padding-block:calc(20px + env(safe-a
   <p class="err" id="le" role="alert"></p><button class="btn pop" id="lb">Sign in</button></form></main>
 <main class="wrap" id="home" hidden>
   <div id="empty" hidden>
-    <svg viewBox="0 0 430 240" fill="none" role="img" aria-label="A house being framed"><path d="M0 214h430v26H0z" fill="#ff6b1a"/><g stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"><path d="M70 211V112h290v99M50 122 215 26l165 96M118 112v99M166 112v99M264 112v99M312 112v99M215 26v86M132 74v38M298 74v38"/><path d="M166 150h98"/></g><path d="M300 211 352 92M322 211l52-119M309 190h22M320 165h22M331 140h22" stroke="#ff6b1a" stroke-width="6"/></svg>
+    <svg viewBox="0 0 430 240" fill="none" role="img" aria-label="A house being framed"><path d="M0 214h430v26H0z" fill="#c60010"/><g stroke="var(--ink)" stroke-width="7" stroke-linejoin="round"><path d="M70 211V112h290v99M50 122 215 26l165 96M118 112v99M166 112v99M264 112v99M312 112v99M215 26v86M132 74v38M298 74v38"/><path d="M166 150h98"/></g><path d="M300 211 352 92M322 211l52-119M309 190h22M320 165h22M331 140h22" stroke="#c60010" stroke-width="6"/></svg>
     <h2>Start with your first project</h2><p class="mut">Create a project, then add its photos, videos and documents.</p><button class="btn pop" id="new2">New project</button>
   </div>
   <div id="full">
@@ -143,22 +143,32 @@ dialog form{display:grid;gap:14px}.err{color:var(--bad);font-weight:500}.end{dis
 </div></div></dialog>
 <style>
 #cd{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;background:#0d0c0b;color:#fff;overflow:hidden}
-#cg{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
-#cd .btn{border-color:#ffffff80}#cd :focus-visible{outline-color:#fff}
-#ct{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px}#ct p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}#ct small{display:block;font-size:14px;font-weight:400}
-#cf0{position:relative;display:grid;place-items:center;overflow:hidden;min-height:0;touch-action:none}#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#cb{position:relative;z-index:1;background:#0d0c0b}#cb #zr{display:flex;gap:12px;justify-content:center}#zr input{flex:0 1 230px;min-height:44px;padding:0;border:0;background:none;accent-color:#ff6b1a}#zr button{min-width:64px;min-height:44px;border:1.5px solid #ffffff80;border-radius:6px;background:none;color:#fff;font-weight:600;cursor:pointer}#cm{position:absolute;inset:auto 16px 50%;text-align:center;font-weight:500}
+#cg{position:relative;height:100%;width:100%;background:#0d0c0b;color:#fff;overflow:hidden}
+#cd .btn,#zr button{border:1.5px solid #ffffff90;background:#171513bf;color:#fff}#cd [aria-pressed=true].btn{background:#fff;color:#171513}#cd :focus-visible{outline-color:#fff}
+#cf0{position:absolute;inset:0;overflow:hidden;touch-action:none}#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cm{position:absolute;inset:auto 24px 50%;text-align:center;font-weight:600;text-shadow:0 0 6px #000,0 0 2px #000}
 #cf0.flash::after{content:"";position:absolute;inset:0;background:#fff;opacity:.75}
-#rt{position:absolute;top:10px;padding:3px 12px;border-radius:6px;background:#c8281f;font-weight:600}
-#cb{padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}
+#ct{position:absolute;z-index:2;inset:0 0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) 10px calc(14px + env(safe-area-inset-left,0px));pointer-events:none}
+#ct p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;padding:4px 12px;border-radius:6px;background:#171513bf}#ct small{display:block;font-size:14px;font-weight:400}#ct .btn,#cb>*,#cb>*>*{pointer-events:auto}
+#rt{position:absolute;z-index:2;top:calc(76px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:3px 12px;border-radius:6px;background:#c8281f;font-weight:600}
+#cb{position:absolute;z-index:1;inset:auto 0 0;display:grid;gap:12px;padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px))}
 #cb>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}#cb>div>:first-child{justify-self:start}#cb>div>:last-child{justify-self:end}
-#mode{display:flex;justify-content:center;gap:8px;grid-column:2}#mode button{min-height:44px;padding:6px 18px;border:0;border-radius:6px;background:none;color:#fff;font-weight:600;cursor:pointer}#mode [aria-pressed=true]{background:#fff;color:#171513}
-#snap{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#ffffff40;cursor:pointer;padding:0}#snap.v{background:#e0342a}#snap.on{border-radius:18px;background:#e0342a}#snap:active{transform:scale(.94)}#snap:disabled{opacity:.4}
+#cb #zr{display:flex;gap:12px;justify-content:center;justify-self:center;padding:2px 4px 2px 14px;border-radius:8px;background:#171513bf}#zr input{flex:0 1 230px;min-height:44px;padding:0;border:0;background:none;accent-color:#e5202e}#zr button{min-width:64px;min-height:44px;border-radius:6px;font-weight:600;cursor:pointer}
+#mode{display:flex;justify-content:center;gap:4px;grid-column:2;padding:3px;border-radius:8px;background:#171513bf}#mode button{min-height:44px;padding:6px 16px;border:0;border-radius:6px;background:none;color:#fff;font-weight:600;cursor:pointer}#mode [aria-pressed=true]{background:#fff;color:#171513}
+#snap{width:74px;height:74px;border-radius:50%;border:5px solid #fff;background:#ffffff59;box-shadow:0 0 0 4px #171513a6;cursor:pointer;padding:0}#snap.v{background:#e0342a}#snap.on{border-radius:18px;background:#e0342a}#snap:active{transform:scale(.94)}#snap:disabled{opacity:.4}
+#lastp{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#2a2724;border:1.5px solid #ffffff90}
+@media(orientation:landscape) and (max-height:560px){
+#cb{inset:0;pointer-events:none;gap:8px 12px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:repeat(3,auto);align-content:center;padding:62px calc(14px + env(safe-area-inset-right,0px)) 8px calc(14px + env(safe-area-inset-left,0px))}
+#cb>div:not(#zr){display:contents}#cb>div>*{justify-self:center!important;align-self:center}
+#torch{grid-area:1/1}#flip{grid-area:2/1}#phone{grid-area:3/1;max-width:104px;line-height:1.15}
+#mode{grid-area:1/3;flex-direction:column;gap:0}#mode button{min-height:36px;padding:2px 14px}#snap{grid-area:2/3!important;width:68px;height:68px}#lastp{grid-area:3/3;width:46px;height:46px}
+#cb #zr{position:absolute;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%)}#rt{top:12px}#ct p{max-width:36vw}}
 body:has(#cd[open]) #toast{inset:76px 16px auto}
 #lastp{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#2a2724}
 </style>
 <dialog id="cd" aria-label="Camera"><div id="cg">
   <div id="ct"><p><span id="cp"></span><small id="cs" role="status"></small></p><button class="btn" id="cdone">Done</button></div>
-  <div id="cf0"><video id="cv" autoplay playsinline muted></video><span id="rt" hidden></span><p id="cm" role="status"></p></div>
+  <div id="cf0"><video id="cv" autoplay playsinline muted></video><p id="cm" role="status"></p></div><span id="rt" hidden></span>
   <div id="cb"><div id="zr" hidden><input type="range" id="zi" step="0.1" aria-label="Zoom"><button id="zb" aria-label="Reset zoom">1x</button></div><div><button class="btn" id="torch" hidden aria-pressed="false">Light</button><div id="mode" role="group" aria-label="Camera mode"><button id="mp" aria-pressed="true">Photo</button><button id="mv" aria-pressed="false">Video</button></div><button class="btn" id="flip">Flip</button></div>
   <div><img id="lastp" alt="" hidden><button id="snap" style="grid-column:2" aria-label="Take photo"></button><button class="btn" id="phone">Phone camera</button></div></div>
 </div></dialog>
@@ -453,7 +463,7 @@ async function camOn(){
   t.onended=()=>{if(cam===s){if(rec)stopRec();$('snap').disabled=true;$('cm').textContent='The camera stopped. Tap Flip to restart it.'}};
 }
 function camMode(v){if(rec)return;vid=v;$('mp').setAttribute('aria-pressed',!v);$('mv').setAttribute('aria-pressed',v);$('snap').className=v?'v':'';$('snap').setAttribute('aria-label',v?'Start recording':'Take photo');camOn()}
-function openCam(){if(!job)return;camp=job;shots=0;$('cp').textContent=proj(job).name;$('lastp').hidden=true;$('cd').showModal();drawUp();camMode(false);rightJob()}
+function openCam(){if(!job)return;camp=job;shots=0;$('cp').textContent=proj(job).name;$('lastp').hidden=true;$('cd').showModal();$('cg').requestFullscreen?.({navigationUI:'hide'}).catch(()=>{});drawUp();camMode(false);rightJob()}
 const keep=(blob,ext)=>{shots++;upload([new File([blob],stamp()+'.'+ext,{type:blob.type})],camp,at)};
 function photo(){
   const v=$('cv'),w=v.videoWidth,h=v.videoHeight;if(!w)return;
@@ -478,7 +488,7 @@ $('mp').onclick=()=>vid&&camMode(false);$('mv').onclick=()=>!vid&&camMode(true);
 $('flip').onclick=()=>{if(cam?.active)face=face==='user'?'environment':'user';camOn()};
 $('torch').onclick=async()=>{const on=$('torch').getAttribute('aria-pressed')!=='true';try{await cam.getVideoTracks()[0].applyConstraints({advanced:[{torch:on}]});$('torch').setAttribute('aria-pressed',on)}catch{toast('The light isn’t available.')}};
 $('cdone').onclick=()=>$('cd').close();
-$('cd').onclose=()=>{camn++;if(rec)stopRec();else camOff();shots=0;render()};
+$('cd').onclose=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});camn++;if(rec)stopRec();else camOff();shots=0;render()};
 document.addEventListener('visibilitychange',()=>{if(!$('cd').open)return;if(document.hidden){if(rec)stopRec()}else if(!cam?.active||cam.getVideoTracks()[0].readyState==='ended')camOn()});
 $('phone').onclick=()=>{camOff();$('cam').click()};
 $('cam').oncancel=()=>{if($('cd').open)camOn()};
