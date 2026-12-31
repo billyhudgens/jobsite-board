@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TNW Roofing project photos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#222121">
+<meta property="og:title" content="TNW Roofing project photos"><meta property="og:description" content="Photos and documents shared by TNW Roofing."><meta property="og:image" content="https://billyhudgens.github.io/jobsite-board/icon-512.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#151413);--ink:light-dark(#171513,#f6f2ee);--mut:light-dark(#635c56,#b3aaa2);--soft:light-dark(#f3f0ed,#23201e)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1{font:700 clamp(32px,5vw,48px)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:0;overflow-wrap:anywhere}p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:#222121;color:#fff;border-bottom:6px solid #c60010;padding-block:calc(20px + env(safe-area-inset-top,0px)) 22px}
+header .w{display:flex;gap:20px;align-items:center}header img{flex:none;width:112px;height:auto;padding:8px;background:#fff;border-radius:8px}header p{margin-top:6px;overflow-wrap:anywhere}
+main{padding-block:26px 60px}#note{max-width:70ch;white-space:pre-line;overflow-wrap:anywhere;margin-bottom:22px}#info{color:var(--mut)}
+#bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+button,.b{font:inherit;font-weight:600;color:inherit;cursor:pointer}.b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border:1.5px solid currentColor;border-radius:6px;background:none;text-decoration:none}.b.r{background:#c60010;border-color:#c60010;color:#fff}.b:disabled{opacity:.4}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px 18px;align-items:start}
+#g button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;font-weight:400}.pic{position:relative;display:grid;place-items:center;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--soft);margin-bottom:8px}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pic b{font:700 34px "Barlow Condensed",sans-serif}.pic svg{position:relative;width:60px}
+#g strong{display:block;overflow-wrap:anywhere}#g small{font-size:15px;color:var(--mut)}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+dialog{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#0d0c0b;color:#fff}#v{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}#s{position:relative;display:grid;place-items:center;overflow:hidden}#s img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#s iframe{width:100%;height:100%;border:0}
+#f{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));background:#222121}#f p{flex:1 1 220px;overflow-wrap:anywhere}#f small{display:block;color:#c9c2bb;font-size:15px}
+@media(max-width:560px){header img{width:88px}header .w{gap:14px}}
+@media print{#bar .b,dialog{display:none}header{background:none;color:#000}#g{grid-template-columns:1fr 1fr}#g button{break-inside:avoid}.pic img{object-fit:contain}}
+</style>
+</head>
+<body>
+<header><div class="w"><img src="logo.png" alt="TNW Roofing" width="112" height="96"><div><h1 id="t">Project photos</h1><p id="a"></p></div></div></header>
+<main class="w"><p id="note" hidden></p><div id="bar"><p id="info" role="status">Loading photos…</p><button class="b" id="pr" hidden>Print or save as PDF</button></div><div id="g"></div></main>
+<dialog id="d" aria-label="Photo"><div id="v"><div id="s"></div><div id="f"><p><span id="c"></span><small id="m"></small></p><button class="b" id="p">Previous</button><button class="b" id="n">Next</button><a class="b" id="dl" target="_blank" rel="noopener noreferrer">Download</a><button class="b r" id="x">Close</button></div></div></dialog>
+<script>
+{
+const API='https://script.google.com/macros/s/AKfycbxmda5RbFfna0vez4D0clzCJfgcfUniQXtGwBsLq8ZdxgTmScXRRyJAwchvNcAwFKtX/exec',DRIVE='https://drive.google.com/';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const key=location.hash.slice(1),did=f=>/^[\w-]+$/.test(f.drive||'')?f.drive:'';
+const day=t=>new Date(t).toLocaleString([],{month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+let F=[],k=0,turn=0;const TH={};
+const call=async(action,args)=>{let d;try{const r=await fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({action,args:{key,...args}})});if(!r.ok)throw 0;d=await r.json()}catch{throw Error('This could not be loaded. Check your connection and refresh the page.')}if(d.error)throw Error(d.error);return d.data};
+const PLAY='<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22" fill="#171513cc"/><path d="M18 13v20l16-10z" fill="#fff"/></svg>';
+const src=b=>'data:image/jpeg;base64,'+b;
+function big(f,img,w){return new Promise(r=>{const i=new Image();i.onload=()=>{img.src=i.src;r()};i.onerror=async()=>{try{const p=await call('sharedPhoto',{id:f.id});if(/^image\/(jpeg|png|webp|gif)$/.test(p.type))img.src='data:'+p.type+';base64,'+p.b64}catch{}r()};i.src=DRIVE+'thumbnail?id='+did(f)+'&sz=w'+w})}
+function open(n){
+  k=n;const f=F[n],me=++turn;$('c').textContent=f.cap||(f.kind==='photo'?'':f.name);$('m').textContent=day(f.at)+', '+(n+1)+' of '+F.length;$('p').disabled=!n;$('n').disabled=n===F.length-1;$('dl').href=DRIVE+'uc?export=download&id='+did(f);
+  const s=$('s');s.replaceChildren();
+  if(f.kind==='photo'){const i=document.createElement('img');i.alt=f.cap||'Project photo';if(TH[f.id])i.src=src(TH[f.id]);s.append(i);big(f,i,1600)}
+  else{const i=document.createElement('iframe');i.src=DRIVE+'file/d/'+did(f)+'/preview';i.allow='autoplay; fullscreen';i.allowFullscreen=true;i.title=f.name;s.append(i)}
+  if(!$('d').open)$('d').showModal();
+}
+$('g').onclick=e=>{const b=e.target.closest('[data-n]');if(b)open(+b.dataset.n)};
+$('p').onclick=()=>open(k-1);$('n').onclick=()=>open(k+1);$('x').onclick=()=>$('d').close();$('d').onclose=()=>$('s').replaceChildren();
+$('d').onkeydown=e=>{if(e.key==='ArrowLeft'&&k)open(k-1);if(e.key==='ArrowRight'&&k<F.length-1)open(k+1)};
+$('pr').onclick=async()=>{$('pr').disabled=true;$('pr').textContent='Getting photos ready…';
+  for(let i=0;i<F.length;i+=6)await Promise.all(F.slice(i,i+6).map((f,j)=>f.kind==='photo'?big(f,document.querySelector(`[data-n="${i+j}"] img`),1000):0));
+  await Promise.all([...document.querySelectorAll('#g img[src]')].map(i=>i.decode().catch(()=>{})));$('pr').disabled=false;$('pr').textContent='Print or save as PDF';print()};
+addEventListener('hashchange',()=>location.reload());
+(async()=>{
+  try{
+    const d=await call('shared');F=d.files;$('t').textContent=d.title;$('a').textContent=d.address;$('note').textContent=d.note;$('note').hidden=!d.note;
+    $('info').textContent=F.length?`${F.length} ${F.length===1?'item':'items'} shared ${new Date(d.at).toLocaleDateString([],{month:'long',day:'numeric',year:'numeric'})}${d.exp?'. This link works until '+new Date(d.exp).toLocaleDateString([],{month:'long',day:'numeric',year:'numeric'})+'.':'.'}`:'The items in this link are no longer available.';$('pr').hidden=!F.length;
+    $('g').innerHTML=F.map((f,n)=>`<button data-n="${n}"><span class="pic">${f.thumb||f.kind==='photo'?`<img alt="${esc(f.cap||'Project photo '+(n+1))}">`:`<b>${esc((f.name.split('.').pop()||'file').slice(0,5).toUpperCase())}</b>`}${f.kind==='video'?PLAY:''}</span>${f.cap?`<strong>${esc(f.cap)}</strong>`:f.kind==='doc'?`<strong>${esc(f.name)}</strong>`:''}<small>${day(f.at)}</small></button>`).join('');
+    const want=F.map((f,n)=>[f,n]).filter(([f])=>f.thumb);
+    for(let i=0;i<want.length;i+=16){const c=want.slice(i,i+16),r=await call('sharedThumbs',{ids:c.map(([f])=>f.id)}).catch(()=>({}));for(const [f,n] of c)if(r[f.id]){TH[f.id]=r[f.id];const m=document.querySelector(`[data-n="${n}"] img`);if(!m.src)m.src=src(r[f.id])}}
+    F.forEach((f,n)=>{if(f.kind==='photo'&&!f.thumb)big(f,document.querySelector(`[data-n="${n}"] img`),800)});
+  }catch(e){$('info').textContent=e.message}
+})();
+}
+</script>
+</body>
+</html>
